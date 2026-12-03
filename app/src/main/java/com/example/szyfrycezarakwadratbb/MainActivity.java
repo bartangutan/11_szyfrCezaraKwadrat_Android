@@ -21,6 +21,7 @@ public class MainActivity extends AppCompatActivity {
     Button buttonSzyfruj;
     TextView textViewWynik;
     RadioButton radioButtonKwadrat, radioButtonCezar;
+    String szyfr;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -38,16 +39,20 @@ public class MainActivity extends AppCompatActivity {
                 new RadioGroup.OnCheckedChangeListener() {
                     @Override
                     public void onCheckedChanged(@NonNull RadioGroup radioGroup, int i) {
-
+                        RadioButton rad1 = findViewById(i);
+                        szyfr = rad1.getText().toString();
                     }
                 }
         );
+
 
         buttonSzyfruj.setOnClickListener(
                 new View.OnClickListener() {
                     @Override
                     public void onClick(View view) {
+                        if(szyfr != null && editTextText!=null){
 
+                        }
                     }
                 }
         );
