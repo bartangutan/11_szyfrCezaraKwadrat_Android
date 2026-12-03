@@ -46,6 +46,14 @@
             android:text="cezar" />
     </RadioGroup>
 
+    <EditText
+        android:id="@+id/editTextNumber"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:ems="10"
+        android:inputType="number"
+        android:hint="klucz"/>
+
     <Button
         android:id="@+id/buttonSzyfruj"
         android:layout_width="match_parent"

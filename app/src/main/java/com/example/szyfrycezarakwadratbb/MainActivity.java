@@ -22,6 +22,7 @@ public class MainActivity extends AppCompatActivity {
     TextView textViewWynik;
     RadioButton radioButtonKwadrat, radioButtonCezar;
     String szyfr;
+    EditText klucz;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -35,6 +36,8 @@ public class MainActivity extends AppCompatActivity {
         textViewWynik = findViewById(R.id.textViewWynik);
         radioButtonKwadrat = findViewById(R.id.radioButtonKwadrat);
         radioButtonCezar = findViewById(R.id.radioButtonCezar);
+        klucz = findViewById(R.id.editTextNumber);
+
         radioGroup1.setOnCheckedChangeListener(
                 new RadioGroup.OnCheckedChangeListener() {
                     @Override
@@ -55,7 +58,7 @@ public class MainActivity extends AppCompatActivity {
                             textViewWynik.setText("Zaszyfrowany tekst: "+ szyfrujKwadratem(editTextText.getText().toString()));
                         }
                         if(szyfr.equals("cezar")){
-                            textViewWynik.setText("cezaaar");
+                            textViewWynik.setText("Zaszyfrowany tekst: "+ szyfrujCezarem(editTextText.getText().toString(), Integer.parseInt(klucz.getText().toString())));
                         }
 
                     }
@@ -84,6 +87,28 @@ public class MainActivity extends AppCompatActivity {
             }
         }
 
+        return zaszyfrowaneSlowo;
+    }
+
+    public static String szyfrujCezarem(String slowoDoZaszyfrowania, int klucz){
+        String zaszyfrowaneSlowo = "";
+        klucz = klucz%26;
+        for(int i = 0; i<slowoDoZaszyfrowania.length(); i++){
+            char litera = slowoDoZaszyfrowania.charAt(i);
+            if(litera == ' '){
+                zaszyfrowaneSlowo+=litera;
+            }else{
+                int kod = (int) litera + klucz;
+                if(kod>(int)'z'){
+                    kod-=26;
+                }
+                if(kod<(int)'a'){
+                    kod+=26;
+                }
+                zaszyfrowaneSlowo+= (char)kod;
+            }
+
+        }
         return zaszyfrowaneSlowo;
     }
 }
