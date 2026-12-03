@@ -50,12 +50,40 @@ public class MainActivity extends AppCompatActivity {
                 new View.OnClickListener() {
                     @Override
                     public void onClick(View view) {
-                        if(szyfr != null && editTextText!=null){
 
+                        if(szyfr.equals("kwadrat")){
+                            textViewWynik.setText("Zaszyfrowany tekst: "+ szyfrujKwadratem(editTextText.getText().toString()));
                         }
+                        if(szyfr.equals("cezar")){
+                            textViewWynik.setText("cezaaar");
+                        }
+
                     }
                 }
         );
 
+    }
+    public static String szyfrujKwadratem(String slowoDoZaszyfrowania) {
+        //indexami. jak kwadrat 16 to indeksami skaczemy co 4
+        //jeśli nasz string nie jest równy 16 to pod jego koniec dodać "_" żeby wyrównać
+        int dlugosc = slowoDoZaszyfrowania.length();
+        int scianaKwadratu = 1;
+        int poleKwadratu = 1;
+        while(dlugosc>poleKwadratu){
+            scianaKwadratu++;
+            poleKwadratu = scianaKwadratu*scianaKwadratu;
+        }
+        int ileDopisac = poleKwadratu-dlugosc;
+        for(int i = 0; i<ileDopisac; i++){
+            slowoDoZaszyfrowania+="_";
+        }
+        String zaszyfrowaneSlowo = "";
+        for(int i = 0; i<scianaKwadratu; i++){
+            for(int j = 0; j<scianaKwadratu; j++){
+                zaszyfrowaneSlowo+=slowoDoZaszyfrowania.charAt(i+(j*scianaKwadratu));
+            }
+        }
+
+        return zaszyfrowaneSlowo;
     }
 }
